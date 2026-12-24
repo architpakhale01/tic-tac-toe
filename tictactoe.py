@@ -54,49 +54,62 @@ print(" WElcome to game ")
 while(True):
  board()
  try :
-   if(turn == 1):
+    if(turn == 1):
 
-    print((" X's Chance occured "))
+     print((" X's Chance occured "))
+     userinput = int(input(" Enter a Number : " ))
+     if (userinput < 0 or userinput > 8) :
+                    
+    
+      print(" ❌ Invalid Input ! Enter a valid number between 0 to 8 ")
+      break
 
- 
-    userinput = int(input(" Enter a Number : " ))
-    if (userinput < 0 or userinput > 8) :
-              
-              print(""" Invalid Input !!
-              Enter a number between 0 to 8 """)
-              print(" ❌ Invalid Input ! Enter a valid number")
-              break
+      # Ensuring that changes do not happen at position which is aldready assigned to either X or O when same position is selected again.
     
-    PlayerX[userinput] = 1
-    draws = draw(PlayerX, PlayerO)
-    if (draws == 1):
-      break
-    check = win(PlayerX , PlayerO)
-    if (check != 2):
-       break
-    turn = not(turn)
-    
-   else:
+     elif(PlayerX[userinput]== 1 or PlayerO[userinput]==1):
+             print(""" This number is aldready assigned .
+             Enter a different number""")
+     
+     else:
+      PlayerX[userinput] = 1
+      draws = draw(PlayerX, PlayerO)
+      if (draws == 1):
+         break
+      check = win(PlayerX , PlayerO)
+      if (check != 2):
+         break
+      turn = not(turn)
+   
+    else:
   
-    print(" O's Chance Occured ")
-    userinput = int(input(" Enter a Number : " ))
+      print(" O's Chance Occured ")
+      userinput = int(input(" Enter a Number : " ))
   
-    if (userinput < 0 or userinput > 8) :
-                  
-      print(""" Invalid Input !!
-      Enter a number between 0 to 8 """)
-      print(" ❌ Invalid Input ! Enter a valid number")
-      break
+      if (userinput < 0 or userinput > 8) :
+         
+         print(" ❌ Invalid Input ! Enter a valid number between 0 to 8 ")
+         break
     
-    PlayerO[userinput] = 1
-    draws = draw(PlayerX , PlayerO)
-    if (draws == 1):
-      break
-    check = win(PlayerX , PlayerO)
-    if (check != 2):
-        break
-    turn = not(turn)
- 
+      
+
+    # Ensuring that changes do not happen at position which is aldready assigned to either X or O when same position is selected again.
+    
+
+      elif(PlayerX[userinput]== 1 or PlayerO[userinput]==1):
+        print(""" This number is aldready assigned .
+        Enter a different number""")
+
+      else:
+
+         PlayerO[userinput] = 1
+         draws = draw(PlayerX , PlayerO)
+         if (draws == 1):
+          break
+         check = win(PlayerX , PlayerO)
+         if (check != 2):
+            break
+         turn = not(turn)
+  
  except ValueError:
    print(" ❎ Invalid Input ! Enter a valid number")
    
